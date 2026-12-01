@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organizer Studenta — Logowanie</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        lavender: {
+                            50: '#f7f5ff',
+                            100: '#efeaff',
+                            200: '#e1d7ff',
+                            300: '#cab6ff',
+                            400: '#ae8cff',
+                            500: '#925eff',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                            800: '#5b21b6',
+                            900: '#4c1d95',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.97) translateY(8px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-card {
+            animation: modalFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-xl border border-slate-100 max-w-md w-full p-6 sm:p-8 animate-card space-y-6">
+        <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-lavender-500 to-purple-600 flex items-center justify-center text-white shadow-sm shadow-lavender-200 shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 14v7" />
+                </svg>
+            </div>
+            <div>
+                <h1 class="text-xl font-bold tracking-tight text-slate-900">Organizer Studenta</h1>
+                <p class="text-xs text-slate-500">Zaloguj się lub utwórz konto, aby wejść do panelu</p>
+            </div>
+        </div>
+
+        <div class="flex bg-slate-200/70 p-1 rounded-xl">
+            <button type="button" id="showLoginBtn" class="flex-1 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-lavender-700 shadow-sm">
+                Logowanie
+            </button>
+            <button type="button" id="showRegisterBtn" class="flex-1 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 transition-all">
+                Rejestracja
+            </button>
+        </div>
+
+        <form id="loginForm" class="space-y-4">
+            <div>
+                <label for="loginUsername" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Login</label>
+                <input type="text" id="loginUsername" required placeholder="Twój login" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-lavender-500">
+            </div>
+            <div>
+                <label for="loginPassword" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Hasło</label>
+                <input type="password" id="loginPassword" required placeholder="Twoje hasło" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-lavender-500">
+            </div>
+            <button type="submit" class="w-full py-2.5 text-sm font-semibold text-white bg-lavender-600 hover:bg-lavender-700 active:bg-lavender-800 rounded-xl shadow-sm shadow-lavender-200 transition-colors">
+                Zaloguj się
+            </button>
+        </form>
+
+        <form id="registerForm" class="hidden space-y-4">
+            <div>
+                <label for="registerUsername" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Nowy login</label>
+                <input type="text" id="registerUsername" required placeholder="Wybierz login" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-lavender-500">
+            </div>
+            <div>
+                <label for="registerPassword" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Nowe hasło</label>
+                <input type="password" id="registerPassword" required placeholder="Ustaw hasło" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-lavender-500">
+            </div>
+            <button type="submit" class="w-full py-2.5 text-sm font-semibold text-white bg-lavender-600 hover:bg-lavender-700 active:bg-lavender-800 rounded-xl shadow-sm shadow-lavender-200 transition-colors">
+                Zarejestruj się
+            </button>
+        </form>
+
+        <div id="messageBox" class="hidden p-3 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs sm:text-sm font-medium"></div>
+    </div>
+
+    <script>
+        const showLoginBtn = document.getElementById('showLoginBtn');
+        const showRegisterBtn = document.getElementById('showRegisterBtn');
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+        const messageBox = document.getElementById('messageBox');
+
+        function showMessage(text) {
+            messageBox.textContent = text;
+            messageBox.classList.remove('hidden');
+        }
+
+        function clearMessage() {
+            messageBox.textContent = '';
+            messageBox.classList.add('hidden');
+        }
+
+        showLoginBtn.addEventListener('click', () => {
+            clearMessage();
+            showLoginBtn.className = 'flex-1 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-lavender-700 shadow-sm';
+            showRegisterBtn.className = 'flex-1 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 transition-all';
+            loginForm.classList.remove('hidden');
+            registerForm.classList.add('hidden');
+        });
+
+        showRegisterBtn.addEventListener('click', () => {
+            clearMessage();
+            showRegisterBtn.className = 'flex-1 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-lavender-700 shadow-sm';
+            showLoginBtn.className = 'flex-1 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 transition-all';
+            registerForm.classList.remove('hidden');
+            loginForm.classList.add('hidden');
+        });
+
+        async function handleAuth(url, username, password) {
+            clearMessage();
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password }),
+                });
+
+                if (response.redirected) {
+                    window.location.href = response.url;
+                    return;
+                }
+
+                if (response.ok) {
+                    window.location.href = '/home.html';
+                    return;
+                }
+
+                const data = await response.json();
+                showMessage(data.message || 'Coś poszło nie tak');
+            } catch (_err) {
+                showMessage('Coś poszło nie tak');
+            }
+        }
+
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            handleAuth(
+                '/api/auth/login',
+                document.getElementById('loginUsername').value,
+                document.getElementById('loginPassword').value
+            );
+        });
+
+        registerForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            handleAuth(
+                '/api/auth/register',
+                document.getElementById('registerUsername').value,
+                document.getElementById('registerPassword').value
+            );
+        });
+    </script>
+</body>
+</html>
